@@ -1,16 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import GroupList from './pages/GroupList'
-import GroupDetail from './pages/GroupDetail'
+import Router from './Router'
 
-function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<GroupList />} />
-        <Route path="/groups/:id" element={<GroupDetail />} />
-      </Routes>
-    </BrowserRouter>
-  )
+export default function App() {
+  return <Router />
 }
-
-export default App
