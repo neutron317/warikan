@@ -40,4 +40,31 @@ class Api::PaymentsControllerTest < ActionDispatch::IntegrationTest
       as: :json
     assert_response :not_found
   end
+
+  test "支払いを更新できる" do
+    payment = Payment.create!(member: @member, amount: 5000)
+    patch "/api/groups/#{@group.id}/payments/#{payment.id}",
+      params: { payment: { amount: 8000 } },
+      as: :json
+    assert_response :success
+    json = JSON.parse(response.body)
+    assert_equal 8000, json["amount"]
+  end
+
+  test "負の金額に更新できない" do
+    payment = Payment.create!(member: @member, amount: 5000)
+    patch "/api/groups/#{@group.id}/payments/#{payment.id}",
+      params: { payment: { amount: -1 } },
+      as: :json
+    assert_response :unprocessable_entity
+    json = JSON.parse(response.body)
+    assert json["errors"].present?
+  end
+
+  test "支払いを削除できる" do
+    payment = Payment.create!(member: @member, amount: 5000)
+    delete "/api/groups/#{@group.id}/payments/#{payment.id}"
+    assert_response :no_content
+    assert_not Payment.exists?(payment.id)
+  end
 end

@@ -15,6 +15,23 @@ module Api
       end
     end
 
+    def update
+      group  = Group.find(params[:group_id])
+      member = group.members.find(params[:id])
+      if member.update(member_params)
+        render json: member
+      else
+        render json: { errors: member.errors.full_messages }, status: :unprocessable_entity
+      end
+    end
+
+    def destroy
+      group  = Group.find(params[:group_id])
+      member = group.members.find(params[:id])
+      member.destroy
+      head :no_content
+    end
+
     private
 
     def member_params
