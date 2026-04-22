@@ -1,24 +1,15 @@
-import { useEffect, useState } from 'react'
-
-type Group = {
-  id: number
-  name: string
-  total_amount: number
-}
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import GroupList from './pages/GroupList'
+import GroupDetail from './pages/GroupDetail'
 
 function App() {
-  const [groups, setGroups] = useState<Group[]>([])
-
-  useEffect(() => {
-    fetch('/api/groups')
-      .then(res => res.json())
-      .then((data: Group[]) => setGroups(data))
-  }, [])
-
   return (
-    <ul>
-      {groups.map(g => <li key={g.id}>{g.name}</li>)}
-    </ul>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<GroupList />} />
+        <Route path="/groups/:id" element={<GroupDetail />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
