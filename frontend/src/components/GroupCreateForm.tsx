@@ -1,0 +1,41 @@
+import { useState } from 'react'
+
+type Props = { onCreated: () => void }
+
+export default function GroupCreateForm({ onCreated }: Props) {
+  const [form, setForm] = useState({ name: '', totalAmount: '' })
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    fetch('/api/groups', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ group: { name: form.name, total_amount: Number(form.totalAmount) } }),
+    })
+      .then(res => res.json())
+      .then(() => {
+        setForm({ name: '', totalAmount: '' })
+        onCreated()
+      })
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        type="text"
+        placeholder="グループ名"
+        value={form.name}
+        onChange={e => setForm({ ...form, name: e.target.value })}
+        required
+      />
+      <input
+        type="number"
+        placeholder="支払い金額"
+        value={form.totalAmount}
+        onChange={e => setForm({ ...form, totalAmount: e.target.value })}
+        min={0}
+      />
+      <button type="submit">作成</button>
+    </form>
+  )
+}
