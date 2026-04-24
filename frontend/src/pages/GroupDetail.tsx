@@ -1,12 +1,55 @@
-import { useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { useParams, Link } from 'react-router-dom'
+import GroupInfo from '../components/GroupInfo'
+import MemberList from '../components/MemberList'
+
+type Group = { id: number; name: string; total_amount: number }
+type RawMember = { id: number; name: string; weight: number; amount_due: number }
+type Payment = { id: number; amount: number; member_id: number }
+export type SettlementEntry = { direction: 'pay' | 'receive'; counterpart: string; amount: number }
+export type Member = RawMember & { paid: number; settlements: SettlementEntry[] }
+type SettlementResult = {
+  settlements: { from: string; to: string; amount: number }[]
+  remainder: number
+  losers: { name: string; amount: number }[]
+}
 
 export default function GroupDetail() {
   const { id } = useParams()
+  const [group, setGroup] = useState<Group | null>(null)
+  const [members, setMembers] = useState<Member[]>([])
+
+  useEffect(() => {
+    Promise.all([
+      fetch(`/api/groups/${id}`).then(r => r.json()),
+      fetch(`/api/groups/${id}/members`).then(r => r.json()),
+      fetch(`/api/groups/${id}/payments`).then(r => r.json()),
+      fetch(`/api/groups/${id}/settlements`).then(r => r.json()),
+    ]).then(([groupData, membersData, paymentsData, settlementData]: [Group, RawMember[], Payment[], SettlementResult]) => {
+      setGroup(groupData)
+      const merged: Member[] = membersData.map(member => {
+        const payment = paymentsData.find(p => p.member_id === member.id)
+        const settlements: SettlementEntry[] = [
+          ...settlementData.settlements
+            .filter(s => s.from === member.name)
+            .map(s => ({ direction: 'pay' as const, counterpart: s.to, amount: s.amount })),
+          ...settlementData.settlements
+            .filter(s => s.to === member.name)
+            .map(s => ({ direction: 'receive' as const, counterpart: s.from, amount: s.amount })),
+        ]
+        return { ...member, paid: payment?.amount ?? 0, settlements }
+      })
+      setMembers(merged)
+    })
+  }, [id])
+
+  if (!group) return <p>読み込み中...</p>
 
   return (
     <div>
-      <h1>グループ詳細（ID: {id}）</h1>
-      <p>ここにメンバー・支払い・精算を表示します</p>
+      <Link to="/">グループ一覧に戻る</Link>
+      <GroupInfo group={group} />
+      <MemberList members={members} />
     </div>
   )
 }

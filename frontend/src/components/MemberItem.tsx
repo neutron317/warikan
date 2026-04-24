@@ -1,0 +1,39 @@
+import { useState } from 'react'
+import { Member } from '../pages/GroupDetail'
+
+export default function MemberItem({ member }: { member: Member }) {
+  const [editing, setEditing] = useState(false)
+  const [form, setForm] = useState({ name: member.name, weight: String(member.weight), paid: String(member.paid) })
+
+  return (
+    <li>
+      <div>
+        <span>{member.name}</span>
+        <span>傾斜: {member.weight}</span>
+        <span>支払い: {member.paid}円</span>
+        <span>負担額: {member.amount_due}円</span>
+        <div>
+          {member.settlements.map((s, i) => (
+            <span key={i}>
+              {s.direction === 'pay'
+                ? `→ ${s.counterpart} に ${s.amount}円`
+                : `← ${s.counterpart} から ${s.amount}円`}
+            </span>
+          ))}
+        </div>
+        <button onClick={() => setEditing(!editing)}>編集</button>
+        <button>削除</button>
+      </div>
+
+      {editing && (
+        <form>
+          <input type="text" placeholder="名前" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+          <input type="number" placeholder="傾斜" value={form.weight} onChange={e => setForm({ ...form, weight: e.target.value })} min={1} />
+          <input type="number" placeholder="支払い金額" value={form.paid} onChange={e => setForm({ ...form, paid: e.target.value })} min={0} />
+          <button type="submit">保存</button>
+          <button type="button" onClick={() => setEditing(false)}>キャンセル</button>
+        </form>
+      )}
+    </li>
+  )
+}
