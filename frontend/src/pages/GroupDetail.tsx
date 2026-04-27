@@ -6,7 +6,7 @@ import MemberList from '../components/MemberList'
 type Group = { id: number; name: string; total_amount: number }
 type RawMember = { id: number; name: string; weight: number; amount_due: number }
 type Payment = { id: number; amount: number; member_id: number }
-export type SettlementEntry = { direction: 'pay' | 'receive'; counterpart_id: number; counterpart_name: string; amount: number }
+export type SettlementEntry = { direction: 'pay' | 'receive'; counterpart_id: number; amount: number }
 export type Member = RawMember & { paid: number; settlements: SettlementEntry[] }
 type SettlementResult = {
   settlements: { from_id: number; to_id: number; amount: number }[]
@@ -32,20 +32,10 @@ export default function GroupDetail() {
         const settlements: SettlementEntry[] = [
           ...settlementData.settlements
             .filter(s => s.from_id === member.id)
-            .map(s => ({
-              direction: 'pay' as const,
-              counterpart_id: s.to_id,
-              counterpart_name: membersData.find(m => m.id === s.to_id)?.name ?? '',
-              amount: s.amount,
-            })),
+            .map(s => ({ direction: 'pay' as const, counterpart_id: s.to_id, amount: s.amount })),
           ...settlementData.settlements
             .filter(s => s.to_id === member.id)
-            .map(s => ({
-              direction: 'receive' as const,
-              counterpart_id: s.from_id,
-              counterpart_name: membersData.find(m => m.id === s.from_id)?.name ?? '',
-              amount: s.amount,
-            })),
+            .map(s => ({ direction: 'receive' as const, counterpart_id: s.from_id, amount: s.amount })),
         ]
         return { ...member, paid: payment?.amount ?? 0, settlements }
       })

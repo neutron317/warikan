@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Member } from '../pages/GroupDetail'
 
-export default function MemberItem({ member }: { member: Member }) {
+export default function MemberItem({ member, members }: { member: Member; members: Member[] }) {
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState({ name: member.name, weight: String(member.weight), paid: String(member.paid) })
 
@@ -13,13 +13,16 @@ export default function MemberItem({ member }: { member: Member }) {
         <span>支払い: {member.paid}円</span>
         <span>負担額: {member.amount_due}円</span>
         <div>
-          {member.settlements.map((s, i) => (
-            <span key={i}>
-              {s.direction === 'pay'
-                ? `→ ${s.counterpart_name} に ${s.amount}円`
-                : `← ${s.counterpart_name} から ${s.amount}円`}
-            </span>
-          ))}
+          {member.settlements.map((s, i) => {
+            const counterpartName = members.find(m => m.id === s.counterpart_id)?.name ?? ''
+            return (
+              <span key={i}>
+                {s.direction === 'pay'
+                  ? `→ ${counterpartName} に ${s.amount}円`
+                  : `← ${counterpartName} から ${s.amount}円`}
+              </span>
+            )
+          })}
         </div>
         <button onClick={() => setEditing(!editing)}>編集</button>
         <button>削除</button>

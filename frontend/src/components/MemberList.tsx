@@ -23,7 +23,7 @@ export default function MemberList({ members }: { members: Member[] }) {
 
       <ul>
         {members.map(member => (
-          <MemberItem key={member.id} member={member} />
+          <MemberItem key={member.id} member={member} members={members} />
         ))}
       </ul>
     </section>
