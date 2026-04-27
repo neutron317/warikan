@@ -1,9 +1,37 @@
 import { useState } from 'react'
 import { Member } from '../pages/GroupDetail'
 
-export default function MemberItem({ member, members }: { member: Member; members: Member[] }) {
+type Props = { member: Member; members: Member[]; groupId: string; onRefresh: () => void }
+
+export default function MemberItem({ member, members, groupId, onRefresh }: Props) {
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState({ name: member.name, weight: String(member.weight), paid: String(member.paid) })
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    const memberPatch = fetch(`/api/groups/${groupId}/members/${member.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ member: { name: form.name, weight: Number(form.weight) } }),
+    })
+    const paymentPatch = member.payment_id
+      ? fetch(`/api/groups/${groupId}/payments/${member.payment_id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ payment: { amount: Number(form.paid) } }),
+        })
+      : Promise.resolve()
+
+    Promise.all([memberPatch, paymentPatch]).then(() => {
+      setEditing(false)
+      onRefresh()
+    })
+  }
+
+  function handleDelete() {
+    fetch(`/api/groups/${groupId}/members/${member.id}`, { method: 'DELETE' })
+      .then(() => onRefresh())
+  }
 
   return (
     <li>
@@ -25,11 +53,11 @@ export default function MemberItem({ member, members }: { member: Member; member
           })}
         </div>
         <button onClick={() => setEditing(!editing)}>編集</button>
-        <button>削除</button>
+        <button onClick={handleDelete}>削除</button>
       </div>
 
       {editing && (
-        <form>
+        <form onSubmit={handleSubmit}>
           <input type="text" placeholder="名前" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
           <input type="number" placeholder="傾斜" value={form.weight} onChange={e => setForm({ ...form, weight: e.target.value })} min={1} />
           <input type="number" placeholder="支払い金額" value={form.paid} onChange={e => setForm({ ...form, paid: e.target.value })} min={0} />
