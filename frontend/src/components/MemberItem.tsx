@@ -16,8 +16,8 @@ export default function MemberItem({ member }: { member: Member }) {
           {member.settlements.map((s, i) => (
             <span key={i}>
               {s.direction === 'pay'
-                ? `→ ${s.counterpart} に ${s.amount}円`
-                : `← ${s.counterpart} から ${s.amount}円`}
+                ? `→ ${s.counterpart_name} に ${s.amount}円`
+                : `← ${s.counterpart_name} から ${s.amount}円`}
             </span>
           ))}
         </div>
