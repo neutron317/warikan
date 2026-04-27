@@ -28,7 +28,9 @@ export default function GroupDetail() {
     ]).then(([groupData, membersData, paymentsData, settlementData]: [Group, RawMember[], Payment[], SettlementResult]) => {
       setGroup(groupData)
       const merged: Member[] = membersData.map(member => {
-        const payment = paymentsData.find(p => p.member_id === member.id)
+        const payment = paymentsData.find(p => p.member_id === member.id) ?? null
+        const paid = payment !== null ? payment.amount : 0
+        const payment_id = payment !== null ? payment.id : null
         const settlements: SettlementEntry[] = [
           ...settlementData.settlements
             .filter(s => s.from_id === member.id)
@@ -37,7 +39,7 @@ export default function GroupDetail() {
             .filter(s => s.to_id === member.id)
             .map(s => ({ direction: 'receive' as const, counterpart_id: s.from_id, amount: s.amount })),
         ]
-        return { ...member, paid: payment?.amount ?? 0, payment_id: payment?.id ?? null, settlements }
+        return { ...member, paid, payment_id, settlements }
       })
       setMembers(merged)
     })

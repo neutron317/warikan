@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, FormEvent } from 'react'
 import { Member } from '../pages/GroupDetail'
 
 type Props = { member: Member; members: Member[]; groupId: string; onRefresh: () => void }
@@ -7,7 +7,7 @@ export default function MemberItem({ member, members, groupId, onRefresh }: Prop
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState({ name: member.name, weight: String(member.weight), paid: String(member.paid) })
 
-  function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: FormEvent) {
     e.preventDefault()
     const memberPatch = fetch(`/api/groups/${groupId}/members/${member.id}`, {
       method: 'PATCH',
