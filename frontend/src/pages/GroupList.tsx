@@ -3,7 +3,7 @@ import GroupSearch from '../components/GroupSearch'
 import GroupCreateForm from '../components/GroupCreateForm'
 import GroupListItem from '../components/GroupListItem'
 
-type Group = { id: number; name: string; total_amount: number }
+type Group = { id: number; name: string; total_amount: number; members_count: number }
 
 export default function GroupList() {
   const [groups, setGroups] = useState<Group[]>([])
