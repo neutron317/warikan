@@ -7,13 +7,15 @@ type Group = { id: number; name: string; total_amount: number; members_count: nu
 
 export default function GroupList() {
   const [groups, setGroups] = useState<Group[]>([])
+  const [query, setQuery] = useState('')
 
   useEffect(() => {
     fetchGroups()
-  }, [])
+  }, [query])
 
   function fetchGroups() {
-    fetch('/api/groups')
+    const url = query ? `/api/groups?q=${encodeURIComponent(query)}` : '/api/groups'
+    fetch(url)
       .then(res => res.json())
       .then((data: Group[]) => setGroups(data))
   }
@@ -21,7 +23,7 @@ export default function GroupList() {
   return (
     <div>
       <h1>グループ一覧</h1>
-      <GroupSearch />
+      <GroupSearch query={query} onQueryChange={setQuery} />
       <GroupCreateForm onCreated={fetchGroups} />
       <ul>
         {groups.map(g => <GroupListItem key={g.id} group={g} />)}
