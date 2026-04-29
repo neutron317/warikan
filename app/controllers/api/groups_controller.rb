@@ -1,7 +1,7 @@
 module Api
   class GroupsController < ApplicationController
     def index
-      groups = Group.all
+      groups = params[:q].present? ? Group.where("name LIKE ?", "%#{params[:q]}%") : Group.all
       render json: groups
     end
 

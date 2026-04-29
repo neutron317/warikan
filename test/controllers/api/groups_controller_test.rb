@@ -71,4 +71,23 @@ class Api::GroupsControllerTest < ActionDispatch::IntegrationTest
     assert_response :no_content
     assert_not Group.exists?(group.id)
   end
+
+  test "名前でグループを検索できる" do
+    Group.create!(name: "旅行")
+    Group.create!(name: "飲み会")
+    get "/api/groups", params: { q: "旅" }
+    assert_response :success
+    json = JSON.parse(response.body)
+    assert_equal 1, json.length
+    assert_equal "旅行", json[0]["name"]
+  end
+
+  test "検索ワードが空のとき全件返す" do
+    Group.create!(name: "旅行")
+    Group.create!(name: "飲み会")
+    get "/api/groups", params: { q: "" }
+    assert_response :success
+    json = JSON.parse(response.body)
+    assert json.length >= 2
+  end
 end
