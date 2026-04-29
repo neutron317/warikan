@@ -7,15 +7,9 @@ type Props = { members: Member[]; groupId: string; onRefresh: () => void }
 export default function MemberList({ members, groupId, onRefresh }: Props) {
   const [adding, setAdding] = useState(false)
   const [form, setForm] = useState({ name: '', weight: '1', paid: '0' })
-  const [error, setError] = useState<string | null>(null)
 
   function handleSubmit(e: SyntheticEvent) {
     e.preventDefault()
-    if (!form.name.trim()) {
-      setError('名前を入力してください')
-      return
-    }
-    setError(null)
     fetch(`/api/groups/${groupId}/members`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -48,6 +42,7 @@ export default function MemberList({ members, groupId, onRefresh }: Props) {
             placeholder="名前"
             value={form.name}
             onChange={e => setForm({ ...form, name: e.target.value })}
+            required
           />
           <input
             type="number"
@@ -63,7 +58,6 @@ export default function MemberList({ members, groupId, onRefresh }: Props) {
             onChange={e => setForm({ ...form, paid: e.target.value })}
             min={0}
           />
-          {error && <p>{error}</p>}
           <button type="submit">追加</button>
           <button type="button" onClick={() => setAdding(false)}>キャンセル</button>
         </form>

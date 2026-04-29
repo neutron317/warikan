@@ -8,15 +8,9 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
   const navigate = useNavigate()
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState({ name: group.name, amount: String(group.total_amount) })
-  const [error, setError] = useState<string | null>(null)
 
   function handleSubmit(e: SyntheticEvent) {
     e.preventDefault()
-    if (!form.name.trim()) {
-      setError('グループ名を入力してください')
-      return
-    }
-    setError(null)
     fetch(`/api/groups/${groupId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -47,6 +41,7 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
             placeholder="グループ名"
             value={form.name}
             onChange={e => setForm({ ...form, name: e.target.value })}
+            required
           />
           <input
             type="number"
@@ -55,7 +50,6 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
             onChange={e => setForm({ ...form, amount: e.target.value })}
             min={0}
           />
-          {error && <p>{error}</p>}
           <button type="submit">保存</button>
           <button type="button" onClick={() => setEditing(false)}>キャンセル</button>
         </form>
