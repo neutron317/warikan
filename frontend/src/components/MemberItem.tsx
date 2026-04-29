@@ -6,9 +6,15 @@ type Props = { member: Member; members: Member[]; groupId: string; onRefresh: ()
 export default function MemberItem({ member, members, groupId, onRefresh }: Props) {
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState({ name: member.name, weight: String(member.weight), paid: String(member.paid) })
+  const [error, setError] = useState<string | null>(null)
 
   function handleSubmit(e: SyntheticEvent) {
     e.preventDefault()
+    if (!form.name.trim()) {
+      setError('名前を入力してください')
+      return
+    }
+    setError(null)
     const memberPatch = fetch(`/api/groups/${groupId}/members/${member.id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -78,6 +84,7 @@ export default function MemberItem({ member, members, groupId, onRefresh }: Prop
             onChange={e => setForm({ ...form, paid: e.target.value })}
             min={0}
           />
+          {error && <p>{error}</p>}
           <button type="submit">保存</button>
           <button type="button" onClick={() => setEditing(false)}>キャンセル</button>
         </form>
