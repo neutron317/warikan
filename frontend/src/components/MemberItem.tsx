@@ -6,6 +6,7 @@ type Props = { member: Member; members: Member[]; groupId: string; onRefresh: ()
 export default function MemberItem({ member, members, groupId, onRefresh }: Props) {
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState({ name: member.name, weight: String(member.weight), paid: String(member.paid) })
+  const [error, setError] = useState<string | null>(null)
 
   function handleSubmit(e: SyntheticEvent) {
     e.preventDefault()
@@ -13,24 +14,39 @@ export default function MemberItem({ member, members, groupId, onRefresh }: Prop
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ member: { name: form.name, weight: Number(form.weight) } }),
+    }).then(res => {
+      if (!res.ok) return res.json().then(data => Promise.reject(data.errors))
     })
     const paymentPatch = member.payment_id
       ? fetch(`/api/groups/${groupId}/payments/${member.payment_id}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ payment: { amount: Number(form.paid) } }),
+        }).then(res => {
+          if (!res.ok) return res.json().then(data => Promise.reject(data.errors))
         })
       : Promise.resolve()
 
-    Promise.all([memberPatch, paymentPatch]).then(() => {
-      setEditing(false)
-      onRefresh()
-    })
+    Promise.all([memberPatch, paymentPatch])
+      .then(() => {
+        setError(null)
+        setEditing(false)
+        onRefresh()
+      })
+      .catch((errors: unknown) => {
+        setError(Array.isArray(errors) ? errors.join('、') : 'エラーが発生しました')
+      })
   }
 
   function handleDelete() {
     fetch(`/api/groups/${groupId}/members/${member.id}`, { method: 'DELETE' })
-      .then(() => onRefresh())
+      .then(res => {
+        if (!res.ok) return res.json().then(data => Promise.reject(data.errors))
+        onRefresh()
+      })
+      .catch((errors: unknown) => {
+        setError(Array.isArray(errors) ? errors.join('、') : 'エラーが発生しました')
+      })
   }
 
   return (
@@ -55,6 +71,7 @@ export default function MemberItem({ member, members, groupId, onRefresh }: Prop
         <button onClick={() => setEditing(!editing)}>編集</button>
         <button onClick={handleDelete}>削除</button>
       </div>
+      {error && <p>{error}</p>}
 
       {editing && (
         <form onSubmit={handleSubmit}>

@@ -8,6 +8,7 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
   const navigate = useNavigate()
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState({ name: group.name, amount: String(group.total_amount) })
+  const [error, setError] = useState<string | null>(null)
 
   function handleSubmit(e: SyntheticEvent) {
     e.preventDefault()
@@ -15,16 +16,31 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ group: { name: form.name, total_amount: Number(form.amount) } }),
-    }).then(() => {
-      setEditing(false)
-      onRefresh()
     })
+      .then(res => {
+        if (!res.ok) return res.json().then(data => Promise.reject(data.errors))
+        return res.json()
+      })
+      .then(() => {
+        setError(null)
+        setEditing(false)
+        onRefresh()
+      })
+      .catch((errors: unknown) => {
+        setError(Array.isArray(errors) ? errors.join('、') : 'エラーが発生しました')
+      })
   }
 
   function handleDelete() {
     if (!window.confirm('グループを削除しますか？')) return
     fetch(`/api/groups/${groupId}`, { method: 'DELETE' })
-      .then(() => navigate('/'))
+      .then(res => {
+        if (!res.ok) return res.json().then(data => Promise.reject(data.errors))
+        navigate('/')
+      })
+      .catch((errors: unknown) => {
+        setError(Array.isArray(errors) ? errors.join('、') : 'エラーが発生しました')
+      })
   }
 
   return (
@@ -34,6 +50,7 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
       <button onClick={() => setEditing(!editing)}>編集</button>
       <button onClick={handleDelete}>グループを削除</button>
 
+      {error && <p>{error}</p>}
       {editing && (
         <form onSubmit={handleSubmit}>
           <input

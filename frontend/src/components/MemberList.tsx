@@ -7,6 +7,7 @@ type Props = { members: Member[]; groupId: string; onRefresh: () => void }
 export default function MemberList({ members, groupId, onRefresh }: Props) {
   const [adding, setAdding] = useState(false)
   const [form, setForm] = useState({ name: '', weight: '1', paid: '0' })
+  const [error, setError] = useState<string | null>(null)
 
   function handleSubmit(e: SyntheticEvent) {
     e.preventDefault()
@@ -15,18 +16,27 @@ export default function MemberList({ members, groupId, onRefresh }: Props) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ member: { name: form.name, weight: Number(form.weight) } }),
     })
-      .then(r => r.json())
+      .then(res => {
+        if (!res.ok) return res.json().then(data => Promise.reject(data.errors))
+        return res.json()
+      })
       .then(member =>
         fetch(`/api/groups/${groupId}/payments`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ payment: { member_id: member.id, amount: Number(form.paid) } }),
+        }).then(res => {
+          if (!res.ok) return res.json().then(data => Promise.reject(data.errors))
         })
       )
       .then(() => {
+        setError(null)
         setForm({ name: '', weight: '1', paid: '0' })
         setAdding(false)
         onRefresh()
+      })
+      .catch((errors: unknown) => {
+        setError(Array.isArray(errors) ? errors.join('、') : 'エラーが発生しました')
       })
   }
 
@@ -35,6 +45,7 @@ export default function MemberList({ members, groupId, onRefresh }: Props) {
       <h2>メンバー（{members.length}人）</h2>
 
       <button onClick={() => setAdding(!adding)}>メンバーを追加</button>
+      {error && <p>{error}</p>}
       {adding && (
         <form onSubmit={handleSubmit}>
           <input

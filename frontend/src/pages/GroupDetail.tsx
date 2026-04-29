@@ -18,6 +18,7 @@ export default function GroupDetail() {
   const { id } = useParams()
   const [group, setGroup] = useState<Group | null>(null)
   const [members, setMembers] = useState<Member[]>([])
+  const [error, setError] = useState<string | null>(null)
 
   function fetchData() {
     Promise.all([
@@ -42,13 +43,14 @@ export default function GroupDetail() {
         return { ...member, paid, payment_id, settlements }
       })
       setMembers(merged)
-    })
+    }).catch(() => setError('データの読み込みに失敗しました'))
   }
 
   useEffect(() => {
     fetchData()
   }, [id])
 
+  if (error) return <p>{error}</p>
   if (!group) return <p>読み込み中...</p>
 
   return (
