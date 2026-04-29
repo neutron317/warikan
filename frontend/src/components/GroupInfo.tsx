@@ -36,8 +36,19 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
 
       {editing && (
         <form onSubmit={handleSubmit}>
-          <input type="text" placeholder="グループ名" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
-          <input type="number" placeholder="支払い金額" value={form.amount} onChange={e => setForm({ ...form, amount: e.target.value })} min={0} />
+          <input
+            type="text"
+            placeholder="グループ名"
+            value={form.name}
+            onChange={e => setForm({ ...form, name: e.target.value })}
+          />
+          <input
+            type="number"
+            placeholder="支払い金額"
+            value={form.amount}
+            onChange={e => setForm({ ...form, amount: e.target.value })}
+            min={0}
+          />
           <button type="submit">保存</button>
           <button type="button" onClick={() => setEditing(false)}>キャンセル</button>
         </form>
