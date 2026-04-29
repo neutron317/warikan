@@ -82,6 +82,17 @@ class Api::GroupsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "旅行", json[0]["name"]
   end
 
+  test "グループ一覧にメンバー数が含まれる" do
+    group = Group.create!(name: "旅行")
+    Member.create!(name: "田中", group: group)
+    Member.create!(name: "鈴木", group: group)
+    get "/api/groups"
+    assert_response :success
+    json = JSON.parse(response.body)
+    target = json.find { |g| g["id"] == group.id }
+    assert_equal 2, target["members_count"]
+  end
+
   test "検索ワードが空のとき全件返す" do
     Group.create!(name: "旅行")
     Group.create!(name: "飲み会")

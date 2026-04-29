@@ -2,7 +2,7 @@ module Api
   class GroupsController < ApplicationController
     def index
       groups = params[:q].present? ? Group.where("name LIKE ?", "%#{params[:q]}%") : Group.all
-      render json: groups
+      render json: groups.includes(:members).map { |g| g.as_json.merge(members_count: g.members.size) }
     end
 
     def show
