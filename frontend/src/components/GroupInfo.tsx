@@ -3,9 +3,10 @@ import { useNavigate } from 'react-router-dom'
 import Button from './Button'
 
 type Group = { id: number; name: string; total_amount: number }
-type Props = { group: Group; groupId: string; onRefresh: () => void }
+type Loser = { name: string; amount: number }
+type Props = { group: Group; groupId: string; onRefresh: () => void; remainder: number; losers: Loser[] }
 
-export default function GroupInfo({ group, groupId, onRefresh }: Props) {
+export default function GroupInfo({ group, groupId, onRefresh, remainder, losers }: Props) {
   const navigate = useNavigate()
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState({ name: group.name, amount: String(group.total_amount) })
@@ -50,6 +51,9 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
         <div>
           <h1 className="text-2xl font-bold">{group.name}</h1>
           <p className="text-gray-500 mt-1">合計金額: {group.total_amount}円</p>
+          {remainder > 0 && (
+            <p className="text-gray-500 mt-1">余り: {remainder}円（負担者: {losers.map(l => `${l.name} ${l.amount}円`).join('、')}）</p>
+          )}
         </div>
         <div className="flex gap-2 self-start">
           <Button variant="secondary" onClick={() => setEditing(!editing)}>編集</Button>

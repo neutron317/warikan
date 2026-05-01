@@ -18,6 +18,8 @@ export default function GroupDetail() {
   const { id } = useParams()
   const [group, setGroup] = useState<Group | null>(null)
   const [members, setMembers] = useState<Member[]>([])
+  const [remainder, setRemainder] = useState<number>(0)
+  const [losers, setLosers] = useState<{ name: string; amount: number }[]>([])
   const [error, setError] = useState<string | null>(null)
 
   function fetchData() {
@@ -28,6 +30,8 @@ export default function GroupDetail() {
       fetch(`/api/groups/${id}/settlements`).then(r => r.json()),
     ]).then(([groupData, membersData, paymentsData, settlementData]: [Group, RawMember[], Payment[], SettlementResult]) => {
       setGroup(groupData)
+      setRemainder(settlementData.remainder)
+      setLosers(settlementData.losers)
       const merged: Member[] = membersData.map(member => {
         const payment = paymentsData.find(p => p.member_id === member.id) ?? null
         const paid = payment !== null ? payment.amount : 0
@@ -58,7 +62,7 @@ export default function GroupDetail() {
       <Link to="/" className="inline-flex text-sm text-gray-500 hover:text-gray-700 mb-4">
         ← グループ一覧に戻る
       </Link>
-      <GroupInfo group={group} groupId={id!} onRefresh={fetchData} />
+      <GroupInfo group={group} groupId={id!} onRefresh={fetchData} remainder={remainder} losers={losers} />
       <MemberList members={members} groupId={id!} onRefresh={fetchData} />
     </div>
   )
