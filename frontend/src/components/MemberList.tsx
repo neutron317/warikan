@@ -42,7 +42,7 @@ export default function MemberList({ members, groupId, onRefresh }: Props) {
 
   return (
     <section>
-      <h2>メンバー（{members.length}人）</h2>
+      <h2 className="text-xl font-semibold mb-4">メンバー（{members.length}人）</h2>
 
       <button onClick={() => setAdding(!adding)}>メンバーを追加</button>
       {error && <p>{error}</p>}

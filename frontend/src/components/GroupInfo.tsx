@@ -45,7 +45,7 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
 
   return (
     <section>
-      <h1>{group.name}</h1>
+      <h1 className="text-2xl font-bold">{group.name}</h1>
       <p>合計金額: {group.total_amount}円</p>
       <button onClick={() => setEditing(!editing)}>編集</button>
       <button onClick={handleDelete}>グループを削除</button>

@@ -22,7 +22,7 @@ export default function GroupList() {
 
   return (
     <div>
-      <h1>グループ一覧</h1>
+      <h1 className="text-2xl font-bold mb-6">グループ一覧</h1>
       <GroupSearch query={query} onQueryChange={setQuery} />
       <GroupCreateForm onCreated={fetchGroups} />
       <ul>
