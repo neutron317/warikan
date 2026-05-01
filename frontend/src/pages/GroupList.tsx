@@ -25,7 +25,7 @@ export default function GroupList() {
       <h1 className="text-2xl font-bold mb-6">グループ一覧</h1>
       <GroupSearch query={query} onQueryChange={setQuery} />
       <GroupCreateForm onCreated={fetchGroups} />
-      <ul>
+      <ul className="flex flex-col gap-3 mt-4">
         {groups.map(g => <GroupListItem key={g.id} group={g} />)}
       </ul>
     </div>

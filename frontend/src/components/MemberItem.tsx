@@ -51,13 +51,21 @@ export default function MemberItem({ member, members, groupId, onRefresh }: Prop
   }
 
   return (
-    <li>
-      <div>
-        <span>{member.name}</span>
+    <li className="bg-white rounded-lg border border-gray-200 px-4 py-3">
+      <div className="flex items-center justify-between">
+        <span className="font-semibold">{member.name}</span>
+        <div className="flex gap-2">
+          <Button variant="secondary" onClick={() => setEditing(!editing)}>編集</Button>
+          <Button variant="danger" onClick={handleDelete}>削除</Button>
+        </div>
+      </div>
+      <div className="text-sm text-gray-500 mt-1 flex gap-4">
         <span>傾斜: {member.weight}</span>
         <span>支払い: {member.paid}円</span>
         <span>負担額: {member.amount_due}円</span>
-        <div>
+      </div>
+      {member.settlements.length > 0 && (
+        <div className="text-sm text-gray-500 mt-1 flex flex-col gap-0.5">
           {member.settlements.map((s, i) => {
             const counterpartName = members.find(m => m.id === s.counterpart_id)?.name ?? ''
             return (
@@ -69,13 +77,11 @@ export default function MemberItem({ member, members, groupId, onRefresh }: Prop
             )
           })}
         </div>
-        <Button variant="secondary" onClick={() => setEditing(!editing)}>編集</Button>
-        <Button variant="danger" onClick={handleDelete}>削除</Button>
-      </div>
-      {error && <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded px-3 py-2">{error}</p>}
+      )}
+      {error && <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded px-3 py-2 mt-2">{error}</p>}
 
       {editing && (
-        <form onSubmit={handleSubmit} className="flex flex-row flex-wrap gap-3 items-end">
+        <form onSubmit={handleSubmit} className="flex flex-row flex-wrap gap-3 items-end mt-3">
           <div className="flex flex-col gap-0.5">
             <label className="text-xs text-gray-500">名前</label>
             <input

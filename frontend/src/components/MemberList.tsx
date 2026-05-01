@@ -84,7 +84,7 @@ export default function MemberList({ members, groupId, onRefresh }: Props) {
         </form>
       )}
 
-      <ul>
+      <ul className="flex flex-col gap-3 mt-4">
         {members.map(member => (
           <MemberItem key={member.id} member={member} members={members} groupId={groupId} onRefresh={onRefresh} />
         ))}
