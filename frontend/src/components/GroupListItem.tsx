@@ -7,7 +7,7 @@ export default function GroupListItem({ group }: { group: Group }) {
     <li>
       <Link
         to={`/groups/${group.id}`}
-        className="block bg-white rounded-lg border border-gray-200 px-4 py-3 hover:shadow-md transition-shadow"
+        className="block bg-green-100 rounded-lg border-1 border-green-400 px-4 py-3 hover:shadow-md transition-shadow"
       >
         <div className="font-semibold text-blue-600">{group.name}</div>
         <div className="text-sm text-gray-500 mt-1">
