@@ -55,7 +55,9 @@ export default function GroupDetail() {
 
   return (
     <div>
-      <Link to="/">グループ一覧に戻る</Link>
+      <Link to="/" className="inline-flex text-sm text-gray-500 hover:text-gray-700 mb-4">
+        ← グループ一覧に戻る
+      </Link>
       <GroupInfo group={group} groupId={id!} onRefresh={fetchData} />
       <MemberList members={members} groupId={id!} onRefresh={fetchData} />
     </div>

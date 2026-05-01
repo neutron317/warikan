@@ -45,15 +45,21 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
   }
 
   return (
-    <section>
-      <h1 className="text-2xl font-bold">{group.name}</h1>
-      <p>合計金額: {group.total_amount}円</p>
-      <Button variant="secondary" onClick={() => setEditing(!editing)}>編集</Button>
-      <Button variant="danger" onClick={handleDelete}>グループを削除</Button>
+    <section className="bg-green-100 rounded-lg border-1 border-green-400 px-4 py-4 mb-6">
+      <div className="flex items-start justify-between">
+        <div>
+          <h1 className="text-2xl font-bold">{group.name}</h1>
+          <p className="text-gray-500 mt-1">合計金額: {group.total_amount}円</p>
+        </div>
+        <div className="flex gap-2">
+          <Button variant="secondary" onClick={() => setEditing(!editing)}>編集</Button>
+          <Button variant="danger" onClick={handleDelete}>グループを削除</Button>
+        </div>
+      </div>
 
-      {error && <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded px-3 py-2">{error}</p>}
+      {error && <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded px-3 py-2 mt-3">{error}</p>}
       {editing && (
-        <form onSubmit={handleSubmit} className="flex flex-row flex-wrap gap-3 items-end">
+        <form onSubmit={handleSubmit} className="flex flex-wrap gap-3 items-end mt-3">
           <div className="flex flex-col gap-0.5">
             <label className="text-xs text-gray-500">グループ名</label>
             <input
@@ -61,7 +67,7 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
               value={form.name}
               onChange={e => setForm({ ...form, name: e.target.value })}
               required
-              className="border border-gray-300 rounded px-3 py-0.5 w-36 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="border border-green-600 rounded px-3 py-0.5 w-36 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
           <div className="flex flex-col gap-0.5">
@@ -71,7 +77,7 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
               value={form.amount}
               onChange={e => setForm({ ...form, amount: e.target.value })}
               min={0}
-              className="border border-gray-300 rounded px-3 py-0.5 w-36 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="border border-green-600 rounded px-3 py-0.5 w-36 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
           <Button variant="primary">保存</Button>

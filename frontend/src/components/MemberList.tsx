@@ -48,7 +48,7 @@ export default function MemberList({ members, groupId, onRefresh }: Props) {
       <Button variant="secondary" onClick={() => setAdding(!adding)}>メンバーを追加</Button>
       {error && <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded px-3 py-2">{error}</p>}
       {adding && (
-        <form onSubmit={handleSubmit} className="flex flex-row flex-wrap gap-3 items-end">
+        <form onSubmit={handleSubmit} className="flex flex-wrap gap-3 items-end">
           <div className="flex flex-col gap-0.5">
             <label className="text-xs text-gray-500">名前</label>
             <input
