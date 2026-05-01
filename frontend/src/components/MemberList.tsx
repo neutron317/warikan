@@ -46,15 +46,16 @@ export default function MemberList({ members, groupId, onRefresh }: Props) {
       <h2 className="text-xl font-semibold mb-4">メンバー（{members.length}人）</h2>
 
       <Button variant="secondary" onClick={() => setAdding(!adding)}>メンバーを追加</Button>
-      {error && <p>{error}</p>}
+      {error && <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded px-3 py-2">{error}</p>}
       {adding && (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <input
             type="text"
             placeholder="名前"
             value={form.name}
             onChange={e => setForm({ ...form, name: e.target.value })}
             required
+            className="border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <input
             type="number"
@@ -62,6 +63,7 @@ export default function MemberList({ members, groupId, onRefresh }: Props) {
             value={form.weight}
             onChange={e => setForm({ ...form, weight: e.target.value })}
             min={1}
+            className="border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <input
             type="number"
@@ -69,6 +71,7 @@ export default function MemberList({ members, groupId, onRefresh }: Props) {
             value={form.paid}
             onChange={e => setForm({ ...form, paid: e.target.value })}
             min={0}
+            className="border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <Button variant="primary">追加</Button>
           <Button variant="secondary" onClick={() => setAdding(false)}>キャンセル</Button>

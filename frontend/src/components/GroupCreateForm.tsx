@@ -21,13 +21,14 @@ export default function GroupCreateForm({ onCreated }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       <input
         type="text"
         placeholder="グループ名"
         value={form.name}
         onChange={e => setForm({ ...form, name: e.target.value })}
         required
+        className="border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
       <input
         type="number"
@@ -35,6 +36,7 @@ export default function GroupCreateForm({ onCreated }: Props) {
         value={form.totalAmount}
         onChange={e => setForm({ ...form, totalAmount: e.target.value })}
         min={0}
+        className="border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
       <Button variant="primary">作成</Button>
     </form>

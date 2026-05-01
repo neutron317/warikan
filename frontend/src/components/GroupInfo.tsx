@@ -51,15 +51,16 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
       <Button variant="secondary" onClick={() => setEditing(!editing)}>編集</Button>
       <Button variant="danger" onClick={handleDelete}>グループを削除</Button>
 
-      {error && <p>{error}</p>}
+      {error && <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded px-3 py-2">{error}</p>}
       {editing && (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <input
             type="text"
             placeholder="グループ名"
             value={form.name}
             onChange={e => setForm({ ...form, name: e.target.value })}
             required
+            className="border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <input
             type="number"
@@ -67,6 +68,7 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
             value={form.amount}
             onChange={e => setForm({ ...form, amount: e.target.value })}
             min={0}
+            className="border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <Button variant="primary">保存</Button>
           <Button variant="secondary" onClick={() => setEditing(false)}>キャンセル</Button>

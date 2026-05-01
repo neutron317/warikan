@@ -72,16 +72,17 @@ export default function MemberItem({ member, members, groupId, onRefresh }: Prop
         <Button variant="secondary" onClick={() => setEditing(!editing)}>編集</Button>
         <Button variant="danger" onClick={handleDelete}>削除</Button>
       </div>
-      {error && <p>{error}</p>}
+      {error && <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded px-3 py-2">{error}</p>}
 
       {editing && (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <input
             type="text"
             placeholder="名前"
             value={form.name}
             onChange={e => setForm({ ...form, name: e.target.value })}
             required
+            className="border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <input
             type="number"
@@ -89,6 +90,7 @@ export default function MemberItem({ member, members, groupId, onRefresh }: Prop
             value={form.weight}
             onChange={e => setForm({ ...form, weight: e.target.value })}
             min={1}
+            className="border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <input
             type="number"
@@ -96,6 +98,7 @@ export default function MemberItem({ member, members, groupId, onRefresh }: Prop
             value={form.paid}
             onChange={e => setForm({ ...form, paid: e.target.value })}
             min={0}
+            className="border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <Button variant="primary">保存</Button>
           <Button variant="secondary" onClick={() => setEditing(false)}>キャンセル</Button>
