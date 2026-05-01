@@ -21,23 +21,27 @@ export default function GroupCreateForm({ onCreated }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-      <input
-        type="text"
-        placeholder="グループ名"
-        value={form.name}
-        onChange={e => setForm({ ...form, name: e.target.value })}
-        required
-        className="border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-      <input
-        type="number"
-        placeholder="支払い金額"
-        value={form.totalAmount}
-        onChange={e => setForm({ ...form, totalAmount: e.target.value })}
-        min={0}
-        className="border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
+    <form onSubmit={handleSubmit} className="flex flex-row flex-wrap gap-3 items-end">
+      <div className="flex flex-col gap-0.5">
+        <label className="text-xs text-gray-500">グループ名</label>
+        <input
+          type="text"
+          value={form.name}
+          onChange={e => setForm({ ...form, name: e.target.value })}
+          required
+          className="border border-gray-300 rounded px-3 py-0.5 w-36 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <div className="flex flex-col gap-0.5">
+        <label className="text-xs text-gray-500">支払い金額</label>
+        <input
+          type="number"
+          value={form.totalAmount}
+          onChange={e => setForm({ ...form, totalAmount: e.target.value })}
+          min={0}
+          className="border border-gray-300 rounded px-3 py-0.5 w-36 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
       <Button variant="primary">作成</Button>
     </form>
   )
