@@ -68,8 +68,8 @@ export default function MemberItem({ member, members, groupId, onRefresh }: Prop
             )
           })}
         </div>
-        <button onClick={() => setEditing(!editing)}>編集</button>
-        <button onClick={handleDelete}>削除</button>
+        <button onClick={() => setEditing(!editing)} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded border border-gray-300 text-sm font-medium">編集</button>
+        <button onClick={handleDelete} className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded border border-red-300 text-sm font-medium">削除</button>
       </div>
       {error && <p>{error}</p>}
 
@@ -96,8 +96,8 @@ export default function MemberItem({ member, members, groupId, onRefresh }: Prop
             onChange={e => setForm({ ...form, paid: e.target.value })}
             min={0}
           />
-          <button type="submit">保存</button>
-          <button type="button" onClick={() => setEditing(false)}>キャンセル</button>
+          <button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded border border-blue-300 text-sm font-medium">保存</button>
+          <button type="button" onClick={() => setEditing(false)} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded border border-gray-300 text-sm font-medium">キャンセル</button>
         </form>
       )}
     </li>

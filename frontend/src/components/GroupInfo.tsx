@@ -47,8 +47,8 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
     <section>
       <h1 className="text-2xl font-bold">{group.name}</h1>
       <p>合計金額: {group.total_amount}円</p>
-      <button onClick={() => setEditing(!editing)}>編集</button>
-      <button onClick={handleDelete}>グループを削除</button>
+      <button onClick={() => setEditing(!editing)} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded border border-gray-300 text-sm font-medium">編集</button>
+      <button onClick={handleDelete} className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded border border-red-300 text-sm font-medium">グループを削除</button>
 
       {error && <p>{error}</p>}
       {editing && (
@@ -67,8 +67,8 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
             onChange={e => setForm({ ...form, amount: e.target.value })}
             min={0}
           />
-          <button type="submit">保存</button>
-          <button type="button" onClick={() => setEditing(false)}>キャンセル</button>
+          <button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded border border-blue-300 text-sm font-medium">保存</button>
+          <button type="button" onClick={() => setEditing(false)} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded border border-gray-300 text-sm font-medium">キャンセル</button>
         </form>
       )}
     </section>
