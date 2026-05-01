@@ -50,8 +50,8 @@ export default function GroupDetail() {
     fetchData()
   }, [id])
 
-  if (error) return <p>{error}</p>
-  if (!group) return <p>読み込み中...</p>
+  if (error) return <p className="text-red-600 text-sm">{error}</p>
+  if (!group) return <p className="text-gray-500 text-sm">読み込み中...</p>
 
   return (
     <div>
