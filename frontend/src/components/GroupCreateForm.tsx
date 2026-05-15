@@ -5,7 +5,7 @@ type Props = { onCreated: () => void }
 export default function GroupCreateForm({ onCreated }: Props) {
   const [form, setForm] = useState({ name: '', totalAmount: '' })
 
-  function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: { preventDefault(): void }) {
     e.preventDefault()
     fetch('/api/groups', {
       method: 'POST',
