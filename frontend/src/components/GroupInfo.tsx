@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from './Button'
+import { Member } from '../pages/GroupDetail'
 
 type Group = { id: number; name: string; total_amount: number }
-type Loser = { name: string; amount: number }
-type Props = { group: Group; groupId: string; onRefresh: () => void; remainder: number; losers: Loser[] }
+type Loser = { member_id: number; amount: number }
+type Props = { group: Group; groupId: string; onRefresh: () => void; remainder: number; losers: Loser[]; members: Member[] }
 
-export default function GroupInfo({ group, groupId, onRefresh, remainder, losers }: Props) {
+export default function GroupInfo({ group, groupId, onRefresh, remainder, losers, members }: Props) {
+  const sumPaid = members.reduce((acc, m) => acc + m.paid, 0)
   const navigate = useNavigate()
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState({ name: group.name, amount: String(group.total_amount) })
@@ -51,8 +53,16 @@ export default function GroupInfo({ group, groupId, onRefresh, remainder, losers
         <div>
           <h1 className="text-2xl font-bold">{group.name}</h1>
           <p className="text-gray-500 mt-1">合計金額: {group.total_amount}円</p>
-          {remainder > 0 && (
-            <p className="text-gray-500 mt-1">余り: {remainder}円（負担者: {losers.map(l => `${l.name} ${l.amount}円`).join('、')}）</p>
+          {sumPaid === group.total_amount && remainder > 0 && (
+            <p className="text-gray-500 mt-1">
+              端数: {remainder}円（{losers.map(l => `${members.find(m => m.id === l.member_id)?.name ?? '不明'}`).join('、')} 負担）
+            </p>
+          )}
+          {sumPaid > group.total_amount && (
+            <p className="text-yellow-700 mt-1">支払い合計（{sumPaid}円）が合計金額（{group.total_amount}円）を超えています（お釣りを忘れていませんか？）</p>
+          )}
+          {sumPaid < group.total_amount && (
+            <p className="text-yellow-700 mt-1">支払い合計（{sumPaid}円）が合計金額（{group.total_amount}円）に達していません（記入していない精算がありませんか？）</p>
           )}
         </div>
         <div className="flex gap-2 self-start">

@@ -11,7 +11,7 @@ export type Member = RawMember & { paid: number; payment_id: number | null; sett
 type SettlementResult = {
   settlements: { from_id: number; to_id: number; amount: number }[]
   remainder: number
-  losers: { name: string; amount: number }[]
+  losers: { member_id: number; amount: number }[]
 }
 
 export default function GroupDetail() {
@@ -19,7 +19,7 @@ export default function GroupDetail() {
   const [group, setGroup] = useState<Group | null>(null)
   const [members, setMembers] = useState<Member[]>([])
   const [remainder, setRemainder] = useState<number>(0)
-  const [losers, setLosers] = useState<{ name: string; amount: number }[]>([])
+  const [losers, setLosers] = useState<{ member_id: number; amount: number }[]>([])
   const [error, setError] = useState<string | null>(null)
 
   function fetchData() {
@@ -62,7 +62,7 @@ export default function GroupDetail() {
       <Link to="/" className="inline-flex text-sm text-gray-500 hover:text-gray-700 mb-4">
         ← グループ一覧に戻る
       </Link>
-      <GroupInfo group={group} groupId={id!} onRefresh={fetchData} remainder={remainder} losers={losers} />
+      <GroupInfo group={group} groupId={id!} onRefresh={fetchData} remainder={remainder} losers={losers} members={members} />
       <MemberList members={members} groupId={id!} onRefresh={fetchData} />
     </div>
   )
