@@ -59,10 +59,10 @@ export default function GroupInfo({ group, groupId, onRefresh, remainder, losers
             </p>
           )}
           {sumPaid > group.total_amount && (
-            <p className="text-yellow-700 mt-1">支払い合計（{sumPaid}円）が合計金額（{group.total_amount}円）を超えています（お釣りを忘れていませんか？）</p>
+            <p className="text-yellow-700 text-sm mt-1">支払い合計（{sumPaid}円）が合計金額（{group.total_amount}円）を超えています（お釣りを忘れていませんか？）</p>
           )}
           {sumPaid < group.total_amount && (
-            <p className="text-yellow-700 mt-1">支払い合計（{sumPaid}円）が合計金額（{group.total_amount}円）に達していません（記入していない精算がありませんか？）</p>
+            <p className="text-yellow-700 text-sm mt-1">支払い合計（{sumPaid}円）が合計金額（{group.total_amount}円）に達していません（記入していない精算がありませんか？）</p>
           )}
         </div>
         <div className="flex gap-2 self-start">
