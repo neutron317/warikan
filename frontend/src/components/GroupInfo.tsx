@@ -1,4 +1,4 @@
-import { useState, SyntheticEvent } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 type Group = { id: number; name: string; total_amount: number }
@@ -10,7 +10,7 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
   const [form, setForm] = useState({ name: group.name, amount: String(group.total_amount) })
   const [error, setError] = useState<string | null>(null)
 
-  function handleSubmit(e: SyntheticEvent) {
+  function handleSubmit(e: { preventDefault(): void }) {
     e.preventDefault()
     fetch(`/api/groups/${groupId}`, {
       method: 'PATCH',

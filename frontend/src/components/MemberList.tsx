@@ -1,4 +1,4 @@
-import { useState, SyntheticEvent } from 'react'
+import { useState } from 'react'
 import MemberItem from './MemberItem'
 import { Member } from '../pages/GroupDetail'
 
@@ -9,7 +9,7 @@ export default function MemberList({ members, groupId, onRefresh }: Props) {
   const [form, setForm] = useState({ name: '', weight: '1', paid: '0' })
   const [error, setError] = useState<string | null>(null)
 
-  function handleSubmit(e: SyntheticEvent) {
+  function handleSubmit(e: { preventDefault(): void }) {
     e.preventDefault()
     fetch(`/api/groups/${groupId}/members`, {
       method: 'POST',
