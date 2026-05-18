@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import MemberItem from './MemberItem'
 import { Member } from '../pages/GroupDetail'
+import Button from './Button'
 
 type Props = { members: Member[]; groupId: string; onRefresh: () => void }
 
@@ -44,7 +45,7 @@ export default function MemberList({ members, groupId, onRefresh }: Props) {
     <section>
       <h2 className="text-xl font-semibold mb-4">メンバー（{members.length}人）</h2>
 
-      <button onClick={() => setAdding(!adding)} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded border border-gray-300 text-sm font-medium">メンバーを追加</button>
+      <Button variant="secondary" onClick={() => setAdding(!adding)}>メンバーを追加</Button>
       {error && <p>{error}</p>}
       {adding && (
         <form onSubmit={handleSubmit}>
@@ -69,8 +70,8 @@ export default function MemberList({ members, groupId, onRefresh }: Props) {
             onChange={e => setForm({ ...form, paid: e.target.value })}
             min={0}
           />
-          <button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded border border-blue-300 text-sm font-medium">追加</button>
-          <button type="button" onClick={() => setAdding(false)} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded border border-gray-300 text-sm font-medium">キャンセル</button>
+          <Button variant="primary">追加</Button>
+          <Button variant="secondary" onClick={() => setAdding(false)}>キャンセル</Button>
         </form>
       )}
 
