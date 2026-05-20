@@ -6,9 +6,9 @@ type Props = {
 }
 
 const styles: Record<Variant, string> = {
-  primary:   'bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded border border-blue-300 text-sm font-medium min-w-20',
-  secondary: 'bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded border border-gray-300 text-sm font-medium min-w-20',
-  danger:    'bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded border border-red-300 text-sm font-medium min-w-20',
+  primary:   'bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded border border-blue-300 text-sm font-medium min-w-20 whitespace-nowrap',
+  secondary: 'bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded border border-gray-300 text-sm font-medium min-w-20 whitespace-nowrap',
+  danger:    'bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded border border-red-300 text-sm font-medium min-w-20 whitespace-nowrap',
 }
 
 export default function Button({ variant, onClick, children }: Props) {
