@@ -51,7 +51,7 @@ export default function GroupInfo({ group, groupId, onRefresh }: Props) {
           <h1 className="text-2xl font-bold">{group.name}</h1>
           <p className="text-gray-500 mt-1">合計金額: {group.total_amount}円</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 self-start">
           <Button variant="secondary" onClick={() => setEditing(!editing)}>編集</Button>
           <Button variant="danger" onClick={handleDelete}>グループを削除</Button>
         </div>
