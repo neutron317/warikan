@@ -25,7 +25,13 @@ export default function MemberItem({ member, members, groupId, onRefresh }: Prop
         }).then(res => {
           if (!res.ok) return res.json().then(data => Promise.reject(data.errors))
         })
-      : Promise.resolve()
+      : fetch(`/api/groups/${groupId}/payments`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ payment: { member_id: member.id, amount: Number(form.paid) } }),
+        }).then(res => {
+          if (!res.ok) return res.json().then(data => Promise.reject(data.errors))
+        })
 
     Promise.all([memberPatch, paymentPatch])
       .then(() => {
