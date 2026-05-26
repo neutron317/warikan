@@ -1,8 +1,8 @@
 module Api
   class GroupsController < ApplicationController
     def index
-      groups = Group.all
-      render json: groups
+      groups = params[:q].present? ? Group.where("name LIKE ?", "%#{params[:q]}%") : Group.all
+      render json: groups.includes(:members).map { |g| g.as_json.merge(members_count: g.members.size) }
     end
 
     def show
@@ -17,6 +17,21 @@ module Api
       else
         render json: { errors: group.errors.full_messages }, status: :unprocessable_entity
       end
+    end
+
+    def update
+      group = Group.find(params[:id])
+      if group.update(group_params)
+        render json: group
+      else
+        render json: { errors: group.errors.full_messages }, status: :unprocessable_entity
+      end
+    end
+
+    def destroy
+      group = Group.find(params[:id])
+      group.destroy
+      head :no_content
     end
 
     private
