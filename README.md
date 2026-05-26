@@ -1,24 +1,45 @@
-# README
+# 割り勘アプリ
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+グループごとに支払いを管理し、精算計算を自動で行う割り勘アプリです。
 
-Things you may want to cover:
+## URL
 
-* Ruby version
+https://warikan-eva.pages.dev
 
-* System dependencies
+## 技術スタック
 
-* Configuration
+| 役割 | 技術 |
+|---|---|
+| フロントエンド | React / TypeScript / Vite / Tailwind CSS |
+| バックエンド | Ruby on Rails（API モード） |
+| データベース | PostgreSQL |
+| フロントエンドホスティング | Cloudflare Pages |
+| バックエンドホスティング | Render |
 
-* Database creation
+## 構成
 
-* Database initialization
+```
+warikan/
+├── app/          # Rails バックエンド
+│   ├── models/   # Group / Member / Payment
+│   └── controllers/api/  # REST API
+├── frontend/     # React フロントエンド
+│   ├── src/
+│   │   ├── pages/      # GroupList / GroupDetail
+│   │   └── components/ # GroupInfo / MemberList / MemberItem など
+│   └── functions/
+│       └── api/  # Cloudflare Pages Functions（API プロキシ）
+└── db/           # マイグレーション / シードデータ
+```
 
-* How to run the test suite
+## アーキテクチャ
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```
+ブラウザ
+  ↓
+Cloudflare Pages（React）
+  ↓ /api/* へのリクエストを転送
+Render（Rails API）
+  ↓
+PostgreSQL
+```
